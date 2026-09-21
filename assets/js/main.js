@@ -1,9 +1,9 @@
-/**
- * Script Principal e Orquestrador de Interações
- * Landing Page 3D Steampunk Interativa
- */
+import "./audio.js";
+import "./particles.js";
+import "./scene3d.js";
+import "./hotspots.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   // 1. Inicializa o sintetizador de áudio
   const audio = window.steampunkAudio;
 
@@ -429,4 +429,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+
