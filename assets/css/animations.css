@@ -1,0 +1,142 @@
+/* ==========================================================================
+   ANIMAÇÕES STEAMPUNK & EFEITOS DE TRANSIÇÃO 3D
+   Landing Page 3D - Bio, Agentes & Portfólio
+   ========================================================================== */
+
+@keyframes rotateGear {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateGearCounter {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseBeacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseNeon {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--cyber-cyan));
+  }
+  50% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 10px var(--cyber-cyan));
+  }
+}
+
+@keyframes hologramScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes needleJitter {
+  0% {
+    transform: translateX(-50%) rotate(var(--target-angle, 0deg));
+  }
+  25% {
+    transform: translateX(-50%) rotate(calc(var(--target-angle, 0deg) + 2deg));
+  }
+  50% {
+    transform: translateX(-50%) rotate(calc(var(--target-angle, 0deg) - 1.5deg));
+  }
+  75% {
+    transform: translateX(-50%) rotate(calc(var(--target-angle, 0deg) + 1deg));
+  }
+  100% {
+    transform: translateX(-50%) rotate(var(--target-angle, 0deg));
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Classes utilitárias */
+.anim-floating {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.anim-gear-spin {
+  animation: rotateGear 16s linear infinite;
+}
+
+.anim-gear-reverse {
+  animation: rotateGearCounter 12s linear infinite;
+}
+
+.anim-hologram-glow {
+  text-shadow:
+    0 0 10px var(--cyber-cyan),
+    0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+/* ==========================================================================
+   Efeito Máquina de Escrever / Teletipo Steampunk (Biografia Interativa)
+   ========================================================================== */
+
+.typewriter-word {
+  display: inline;
+  animation: twWordReveal 0.12s ease-out;
+}
+
+@keyframes twWordReveal {
+  100% {
+    opacity: 0;
+    filter: blur(1px);
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+#bio-paragraph {
+  position: relative;
+  user-select: text;
+  transition: color 0.2s ease;
+}
+
+#bio-paragraph.is-typing {
+  cursor: pointer;
+}

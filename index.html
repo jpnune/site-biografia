@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Landing Page 3D Interativa Steampunk: Biografia, Agentes de IA e Portfólio de Engenharia de Software por João Paulo."
+    />
+    <meta
+      name="keywords"
+      content="Steampunk, Engenharia de Software, Inteligência Artificial, Agentes IA, Portfólio, Python, 3D Web"
+    />
+    <meta name="author" content="João Paulo" />
+    <title>
+      João Paulo | Engenharia de Software & Agentes de IA — Hub 3D Steampunk
+    </title>
+
+    <!-- Favicon / Ícone de Engrenagem -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c59b27'><path d='M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z'/></svg>"
+    />
+
+    <!-- Estilos da Aplicação -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+  </head>
+  <body>
+    <!-- Cursor Personalizado Estilo Retículo Steampunk -->
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+
+    <!-- Camada de Vinheta e Textura Cinematográfica -->
+    <div class="lens-vignette" aria-hidden="true"></div>
+    <div class="lens-scanlines" aria-hidden="true"></div>
+
+    <!-- HUD Superior - Barra de Comando -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <svg class="hud-logo-gear" viewBox="0 0 24 24">
+          <path
+            d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"
+          />
+        </svg>
+        <div class="hud-brand-text">
+          <h1>JOÃO PAULO</h1>
+          <p>LABORATÓRIO DE ENGENHARIA & AGENTES AUTÔNOMOS</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="pressure-telemetry">
+          <div class="pressure-indicator-bulb"></div>
+          <span
+            >CALDEIRA: <strong id="pressure-display-val">35 PSI</strong></span
+          >
+        </div>
+
+        <div class="hud-audio-group">
+          <!-- Canal 1: Música de Fundo -->
+          <div class="hud-channel-group" id="channel-music-group">
+            <button
+              class="hud-btn"
+              id="btn-music-toggle"
+              title="Ligar/Desligar Música de Fundo"
+            >
+              <span class="btn-icon">🔇</span>
+              <span class="btn-text">MÚSICA: MUDO</span>
+            </button>
+            <div class="hud-volume-control" id="music-volume-control" title="Ajustar Volume da Música">
+              <input
+                type="range"
+                id="music-volume-slider"
+                min="0"
+                max="100"
+                value="35"
+                class="steampunk-slider"
+                aria-label="Volume da Música"
+              />
+              <span id="music-volume-val" class="volume-val">35%</span>
+            </div>
+          </div>
+
+          <!-- Canal 2: Efeitos Sonoros (SFX) -->
+          <div class="hud-channel-group" id="channel-sfx-group">
+            <button
+              class="hud-btn active"
+              id="btn-sfx-toggle"
+              title="Ligar/Desligar Efeitos Sonoros Mecânicos"
+            >
+              <span class="btn-icon">🔊</span>
+              <span class="btn-text">SFX: ATIVO</span>
+            </button>
+            <div class="hud-volume-control" id="sfx-volume-control" title="Ajustar Volume dos Efeitos Sonoros">
+              <input
+                type="range"
+                id="sfx-volume-slider"
+                min="0"
+                max="100"
+                value="50"
+                class="steampunk-slider"
+                aria-label="Volume dos Efeitos Sonoros"
+              />
+              <span id="sfx-volume-val" class="volume-val">50%</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hud-btn"
+          id="btn-reset-view"
+          data-station="overview"
+          title="Restaurar Visão Panorâmica 3D (Esc)"
+        >
+          <span>🔭</span>
+          <span>VISÃO GERAL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Palco 3D Principal com Câmera e Parallax -->
+    <main id="app-container">
+      <div id="scene-viewport">
+        <div id="scene-canvas-wrapper">
+          <!-- Container do Cenário com Proporção Travada na Imagem (2752x1536) -->
+          <div id="scene-stage">
+            <!-- Imagem de Fundo em Alta Resolução -->
+            <img
+              id="scene-image"
+              src="assets/images/cenario_futuristico.png"
+              alt="Cenário do Inventor Steampunk com seus robôs assistentes e estações de desenvolvimento"
+            />
+
+            <!-- Canvas de Partículas (Vapor, Fuligem e Luzes de IA) -->
+            <canvas id="particles-canvas"></canvas>
+
+            <!-- Camada de Hotspots Interativos (Beacons 3D) -->
+            <div id="hotspots-layer"></div>
+
+            <!-- Camada de Botões Mecânicos Táteis Integrados Diretamente na Arte -->
+            <div
+              id="art-buttons-layer"
+              aria-label="Botões de Comando Steampunk"
+            >
+              <!-- === BOTÕES INFERIORES DA IMAGEM === -->
+              <!-- 1. QUEM SOU EU -->
+              <div
+                class="art-mechanical-button"
+                data-station="inventor"
+                data-modal="bio"
+                style="left: 17.6%; top: 82.8%; width: 15.8%; height: 9.8%"
+                title="Quem Sou Eu (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4.5%; width: 28%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- 2. MEU PORTFÓLIO -->
+              <div
+                class="art-mechanical-button"
+                data-station="portfolio"
+                data-modal="portfolio"
+                style="left: 34.3%; top: 82.8%; width: 15.3%; height: 9.8%"
+                title="Meu Portfólio (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4.5%; width: 28%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- 3. MEUS AGENTES -->
+              <div
+                class="art-mechanical-button"
+                data-station="agents"
+                data-modal="agents"
+                style="left: 50.5%; top: 82.8%; width: 14.9%; height: 9.8%"
+                title="Meus Agentes (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4.5%; width: 28%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- 4. CONTATO -->
+              <div
+                class="art-mechanical-button"
+                data-station="contact"
+                data-modal="contact"
+                style="left: 66.3%; top: 82.8%; width: 15.6%; height: 9.8%"
+                title="Contato (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4.5%; width: 28%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- === BOTÕES SUPERIORES DA IMAGEM === -->
+              <!-- Superior Esquerdo: QUEM SOU EU -->
+              <div
+                class="art-mechanical-button"
+                data-station="inventor"
+                data-modal="bio"
+                style="left: 13.8%; top: 16.3%; width: 20%; height: 8.5%"
+                title="Quem Sou Eu (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4%; width: 25%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- Superior Esquerdo: CONTATO -->
+              <div
+                class="art-mechanical-button"
+                data-station="contact"
+                data-modal="contact"
+                style="left: 13.8%; top: 27.3%; width: 20%; height: 8.5%"
+                title="Contato (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4%; width: 25%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- Superior Direito: MEU PORTFÓLIO -->
+              <div
+                class="art-mechanical-button"
+                data-station="portfolio"
+                data-modal="portfolio"
+                style="left: 65.8%; top: 16.8%; width: 20%; height: 8.5%"
+                title="Meu Portfólio (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4%; width: 25%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+
+              <!-- Superior Direito: MEUS AGENTES -->
+              <div
+                class="art-mechanical-button"
+                data-station="agents"
+                data-modal="agents"
+                style="left: 65.8%; top: 27.8%; width: 20%; height: 8.5%"
+                title="Meus Agentes (Clique para abrir)"
+              >
+                <div
+                  class="art-dial-overlay"
+                  style="left: 4%; width: 25%; height: 80%"
+                >
+                  <div class="art-needle"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modais de Dossiê Steampunk (Overlays Holográficos) -->
+    <aside
+      class="modal-overlay"
+      id="dossier-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="dossier-frame">
+        <!-- Rebites Metálicos nos Cantos -->
+        <div class="rivet rivet-tl"></div>
+        <div class="rivet rivet-tr"></div>
+        <div class="rivet rivet-bl"></div>
+        <div class="rivet rivet-br"></div>
+
+        <!-- SEÇÃO 1: QUEM SOU EU / BIO -->
+        <section class="dossier-section" id="section-bio">
+          <header class="dossier-header">
+            <div class="dossier-title-box">
+              <div class="dossier-icon-badge">⚙️</div>
+              <div>
+                <h2>QUEM SOU EU</h2>
+                <span
+                  >Desenvolvedor de Softwares e Sistemas e Orquestrador de IA
+                </span>
+              </div>
+            </div>
+            <button class="dossier-close-btn" aria-label="Fechar">
+              &times;
+            </button>
+          </header>
+          <div class="dossier-body">
+            <p
+              id="bio-paragraph"
+              style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px"
+            >
+              Olá! Sou <strong>João Paulo</strong>, e minha trajetória começou
+              muito antes da primeira linha de código. Sou de São José dos
+              Campos, mas foi vivendo desafios práticos — inclusive durante os
+              dois anos em que morei e trabalhei em Braga, Portugal — que
+              aprendi a lidar com o imprevisível. Do varejo e da análise de
+              qualidade ao mercado imobiliário como corretor credenciado, passei
+              anos refletindo sobre necessidades humanas e descomplicando
+              processos reais. Levei esse mesmo pragmatismo para o
+              desenvolvimento de software. Estudei durante anos de forma
+              autônoma e por curiosidade. Hoje, construo aplicações em Python
+              Full Stack, integrando React, Electron e PostgreSQL, com foco em
+              automação de rotinas e tarefas repetitivas. No dia a dia, uno
+              técnica e inovação prática: como entusiasta de IA, programo
+              orquestrando o Gemini junto ao Antigravity, acelerando a escrita e
+              a estruturação de soluções úteis. Fora do terminal, sou alguém que
+              gosta de colocar a mão na massa no melhor estilo faça você mesmo.
+              Gosto da calmaria de uma trilha com cachoeira, de reunir pessoas
+              em volta de uma boa carne na grelha e tenho um carinho enorme por
+              cachorros e gatos. No fim, meu objetivo na programação reflete
+              quem eu sou: entender o problema de perto, escolher as ferramentas
+              certas e entregar algo sólido, funcional e feito para a vida real.
+            </p>
+
+            <h3
+              style="
+                font-family: var(--font-title);
+                color: var(--brass-light);
+                margin-top: 24px;
+                margin-bottom: 12px;
+                font-size: 1.15rem;
+              "
+            >
+              🛠️ FORJA TÉCNICA & HABILIDADES CENTRAIS
+            </h3>
+            <div class="card-tech-badges" style="margin-bottom: 24px">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI / Pydantic</span>
+              <span class="tech-badge"
+                >Google Gemini API (Structured Outputs)</span
+              >
+              <span class="tech-badge">Agentes Autônomos</span>
+              <span class="tech-badge">PostgreSQL / Supabase</span>
+              <span class="tech-badge">HTML5 / CSS</span>
+              <span class="tech-badge">JavaScript/TypeScript</span>
+            </div>
+
+            <div class="cards-grid">
+              <div class="steampunk-card">
+                <div class="card-tag">Front-End</div>
+                <h4 class="card-title">Desenvolvimento Front-End</h4>
+                <p class="card-desc">
+                  Criação de interfaces modernas, responsivas e intuitivas com foco na experiência do usuário, fidelidade visual e integração fluida com sistemas.
+                </p>
+              </div>
+              <div class="steampunk-card">
+                <div class="card-tag">Back-End</div>
+                <h4 class="card-title">Desenvolvimento Back-End</h4>
+                <p class="card-desc">
+                  Construção de APIs robustas, modelagem de bancos de dados, regras de negócio escaláveis com Python e orquestração de serviços inteligentes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: MEU PORTFÓLIO -->
+        <section
+          class="dossier-section"
+          id="section-portfolio"
+          style="display: none"
+        >
+          <header class="dossier-header">
+            <div class="dossier-title-box">
+              <div class="dossier-icon-badge">📐</div>
+              <div>
+                <h2>MEU PORTFÓLIO</h2>
+                <span>PROJETOS EM DESTAQUE & ENGENHARIA APLICADA</span>
+              </div>
+            </div>
+            <button class="dossier-close-btn" aria-label="Fechar">
+              &times;
+            </button>
+          </header>
+          <div class="dossier-body">
+            <p style="margin-bottom: 16px; color: #c4bcae">
+              Uma seleção de sistemas desenvolvidos combinando automação, IA
+              generativa, processamento de documentos e alta performance.
+            </p>
+
+            <div class="cards-grid">
+              <article class="steampunk-card">
+                <div class="card-tag">SaaS Imobiliário • IA Multimodal</div>
+                <h4 class="card-title">ERP Lollipop & Sistema de Vistorias</h4>
+                <p class="card-desc">
+                  Plataforma corporativa com vistorias automatizadas por fotos,
+                  detecção de avarias via Gemini Vision e conciliação financeira
+                  com status de aprovação humana.
+                </p>
+                <div class="card-tech-badges">
+                  <span class="tech-badge">FastAPI</span>
+                  <span class="tech-badge">Gemini Vision</span>
+                  <span class="tech-badge">PostgreSQL</span>
+                  <span class="tech-badge">Pydantic v2</span>
+                </div>
+              </article>
+
+              <article class="steampunk-card">
+                <div class="card-tag">Automação & Enxame de Agentes</div>
+                <h4 class="card-title">Orquestrador de Agentes Inteligentes</h4>
+                <p class="card-desc">
+                  Pipeline de agentes autônomos com divisão de papéis:
+                  Engenheiro Backend, Frontend, Auditor de Segurança e Copiloto
+                  de Código.
+                </p>
+                <div class="card-tech-badges">
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Tool Calling</span>
+                  <span class="tech-badge">Harness de Governança</span>
+                </div>
+              </article>
+
+              <article class="steampunk-card">
+                <div class="card-tag">Frontend Interativo 3D</div>
+                <h4 class="card-title">Experiências Imersivas na Web</h4>
+                <p class="card-desc">
+                  Interfaces dinâmicas com aceleração por hardware, canvas de
+                  partículas, renderização cinemática e zero dependências
+                  pesadas.
+                </p>
+                <div class="card-tech-badges">
+                  <span class="tech-badge">Canvas 2D</span>
+                  <span class="tech-badge">CSS 3D Tilt</span>
+                  <span class="tech-badge">Web Audio API</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 3: MEUS AGENTES -->
+        <section
+          class="dossier-section"
+          id="section-agents"
+          style="display: none"
+        >
+          <header class="dossier-header">
+            <div class="dossier-title-box">
+              <div class="dossier-icon-badge">🤖</div>
+              <div>
+                <h2>MEUS AGENTES</h2>
+                <span>ESQUADRÃO DE AUTOMAÇÃO E INTELIGÊNCIA ARTIFICIAL</span>
+              </div>
+            </div>
+            <button class="dossier-close-btn" aria-label="Fechar">
+              &times;
+            </button>
+          </header>
+          <div class="dossier-body">
+            <p style="margin-bottom: 16px; color: #c4bcae">
+              Conheça os agentes que operam no laboratório, cada um calibrado
+              com diretrizes estritas de execução e governança:
+            </p>
+
+            <div class="cards-grid">
+              <article class="steampunk-card">
+                <div class="card-tag" style="color: #ffaa00">
+                  Unidade 01 • Wall-E
+                </div>
+                <h4 class="card-title">Agente Operacional & Coleta</h4>
+                <p class="card-desc">
+                  Especialista em processamento de dados brutos, extração de
+                  relatórios e automação de rotinas operacionais.
+                </p>
+                <div class="agent-terminal">
+                  > Status: ATIVO<br />
+                  > Bateria Solar: 98%<br />
+                  > Último lote processado: 1.420 laudos de inspeção sem
+                  divergência.
+                </div>
+              </article>
+
+              <article class="steampunk-card">
+                <div class="card-tag" style="color: #00f0ff">
+                  Unidade 02 • Marvin
+                </div>
+                <h4 class="card-title">Guardião de Segurança & AppSec</h4>
+                <p class="card-desc">
+                  Audita continuamente permissões RBAC, isola credenciais e
+                  valida se as inferências da IA seguem a constituição do
+                  sistema.
+                </p>
+                <div class="agent-terminal">
+                  > Status: VIGILANTE<br />
+                  > Humor: Cético mas infalível<br />
+                  > Vulnerabilidades bloqueadas: 100%<br />
+                  > Sanitização de tags: Conforme 3ª Lei.
+                </div>
+              </article>
+
+              <article class="steampunk-card">
+                <div class="card-tag" style="color: #70e000">
+                  Unidade 03 • Robô Dev (C3-Py)
+                </div>
+                <h4 class="card-title">Agente Engenheiro de Código</h4>
+                <p class="card-desc">
+                  Gera código Python tipado, constrói testes unitários com
+                  isolamento total de mocks e refatora pipelines de alto
+                  desempenho.
+                </p>
+                <div class="agent-terminal">
+                  > Compilação: 0 erros<br />
+                  > Mocks em produção: 0 (5ª Lei respeitada)<br />
+                  > Cobertura de testes: 94%.
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 4: CONTATO -->
+        <section
+          class="dossier-section"
+          id="section-contact"
+          style="display: none"
+        >
+          <header class="dossier-header">
+            <div class="dossier-title-box">
+              <div class="dossier-icon-badge">📡</div>
+              <div>
+                <h2>TRANSMISSOR TELEGRÁFICO</h2>
+                <span>CANAL DE COMUNICAÇÃO DIRETA</span>
+              </div>
+            </div>
+            <button class="dossier-close-btn" aria-label="Fechar">
+              &times;
+            </button>
+          </header>
+          <div class="dossier-body">
+            <p style="margin-bottom: 20px; color: #c4bcae">
+              Envie uma transmissão de alta frequência para o laboratório ou
+              conecte-se através das redes oficiais:
+            </p>
+
+            <form id="telegraph-form" class="telegraph-form">
+              <div class="form-group">
+                <label for="contact-name">SEU NOME / ORGANIZAÇÃO:</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  class="telegraph-input"
+                  placeholder="Ex: Thomas Edison"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email"
+                  >FREQUÊNCIA DE RESPOSTA (E-MAIL OU WHATSAPP):</label
+                >
+                <input
+                  type="text"
+                  id="contact-email"
+                  class="telegraph-input"
+                  placeholder="Ex: contato@empresa.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">MENSAGEM CODIFICADA:</label>
+                <textarea
+                  id="contact-message"
+                  class="telegraph-input"
+                  rows="4"
+                  placeholder="Descreva seu projeto, desafio técnico ou proposta de colaboração..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="steampunk-btn"
+                style="justify-content: center; width: 100%; padding: 12px"
+              >
+                <span>⚡ TRANSMITIR SINAL TELEGRÁFICO</span>
+              </button>
+            </form>
+
+            <div class="social-links-row">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                <span>🐙</span> GitHub
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                <span>💼</span> LinkedIn
+              </a>
+              <a
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                <span>💬</span> WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 5: NÚCLEO DE IA (MANOPLA) -->
+        <section
+          class="dossier-section"
+          id="section-ai-core"
+          style="display: none"
+        >
+          <header class="dossier-header">
+            <div class="dossier-title-box">
+              <div class="dossier-icon-badge">⚡</div>
+              <div>
+                <h2>NÚCLEO DE INTELIGÊNCIA ARTIFICIAL</h2>
+                <span>TECNOLOGIAS NEURAIS & MODELOS COGNITIVOS</span>
+              </div>
+            </div>
+            <button class="dossier-close-btn" aria-label="Fechar">
+              &times;
+            </button>
+          </header>
+          <div class="dossier-body">
+            <p style="margin-bottom: 18px; line-height: 1.6">
+              A manopla cibernética do inventor simboliza a interface entre
+              humanos e inteligências artificiais autônomas. Trabalho com os
+              modelos mais avançados do mercado para construir soluções
+              corporativas seguras:
+            </p>
+
+            <div class="cards-grid">
+              <div class="steampunk-card">
+                <div class="card-tag">Modelos Multimodais</div>
+                <h4 class="card-title">Google Gemini 1.5 Pro & Flash</h4>
+                <p class="card-desc">
+                  Processamento de janelas contextuais massivas, áudio, vídeo e
+                  documentos de alta complexidade com saídas estruturadas.
+                </p>
+              </div>
+
+              <div class="steampunk-card">
+                <div class="card-tag">Arquitetura de Agentes</div>
+                <h4 class="card-title">Sistemas RAG & Tool Calling</h4>
+                <p class="card-desc">
+                  Bancos de conhecimento vetoriais isolados, consulta semântica
+                  em tempo real e orquestração de ferramentas via APIs estritas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Trilha Sonora Ambiente Steampunk -->
+    <audio
+      id="bg-music"
+      src="assets/music/onecinematicstudio-iron-amp-steam-_-epic-industrial-steampunk-music-529049.mp3"
+      loop
+      preload="none"
+    ></audio>
+
+    <!-- Scripts da Aplicação -->
+    <script src="assets/js/audio.js"></script>
+    <script src="assets/js/particles.js"></script>
+    <script src="assets/js/scene3d.js"></script>
+    <script src="assets/js/hotspots.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

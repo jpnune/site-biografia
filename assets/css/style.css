@@ -1,0 +1,490 @@
+/* ==========================================================================
+   DESIGN SYSTEM STEAMPUNK & CYBER-INDUSTRIAL
+   Landing Page 3D Interativa - Bio, Agentes & Portfólio
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Chakra+Petch:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Paleta Steampunk / Metais */
+  --brass-light: #e6c587;
+  --brass-base: #c59b27;
+  --brass-dark: #7a5c12;
+  --brass-shadow: #3e2e06;
+  
+  --copper-light: #f29c78;
+  --copper-base: #b85d36;
+  --copper-dark: #6e3118;
+  
+  --iron-light: #3a3f4d;
+  --iron-base: #20242c;
+  --iron-dark: #121419;
+  --iron-darker: #0a0b0e;
+
+  /* Luzes Cibernéticas / Holográficas */
+  --cyber-cyan: #00f0ff;
+  --cyber-cyan-glow: rgba(0, 240, 255, 0.4);
+  --cyber-blue: #0088ff;
+  --cyber-amber: #ffaa00;
+  --cyber-amber-glow: rgba(255, 170, 0, 0.35);
+
+  /* Superfícies & Vidros */
+  --glass-bg: rgba(18, 20, 25, 0.85);
+  --glass-border: rgba(197, 155, 39, 0.35);
+  --parchment: #f4ecd8;
+  --parchment-dark: #2a251c;
+
+  /* Fontes */
+  --font-title: 'Cinzel', serif;
+  --font-tech: 'Chakra Petch', 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Transições suaves */
+  --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reset Global */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--iron-darker);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: default;
+}
+
+/* Cursor Steampunk Personalizado */
+.custom-cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--brass-light);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, border-color 0.2s ease, width 0.2s, height 0.2s;
+  box-shadow: 0 0 10px rgba(197, 155, 39, 0.5);
+}
+
+.custom-cursor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--cyber-cyan);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px var(--cyber-cyan);
+}
+
+.custom-cursor.hovering {
+  width: 46px;
+  height: 46px;
+  border-color: var(--cyber-cyan);
+  border-style: dashed;
+  animation: rotateGear 6s linear infinite;
+  box-shadow: 0 0 15px var(--cyber-cyan-glow);
+}
+
+/* Container do Palco */
+#app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Viewport 3D móvel da Câmera */
+#scene-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Camada da Imagem de Fundo em Alta Resolução */
+#scene-canvas-wrapper {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  min-width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Palco da Cena: dimensões sincronizadas exatamente com a arte (2752x1536) */
+#scene-stage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#scene-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: fill;
+  filter: saturate(1.08) contrast(1.05) brightness(0.98);
+  pointer-events: none;
+}
+
+/* Canvas de Partículas e Luzes Cibernéticas */
+#particles-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Camada de Hotspots / Pontos Interativos */
+#hotspots-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Camada de Botões da Arte */
+#art-buttons-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  z-index: 15;
+}
+
+/* Vignette e Efeito de Lente Vintage */
+.lens-vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 20;
+  background: radial-gradient(circle at center, transparent 55%, rgba(10, 11, 14, 0.75) 100%);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.85);
+}
+
+/* Scanlines de Radar Holográfico bem sutis */
+.lens-scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 21;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 3px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  opacity: 0.4;
+}
+
+/* HUD Superior - Status Bar & Ferramentas */
+.top-hud {
+  position: fixed;
+  top: 20px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.hud-brand {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(18, 20, 25, 0.75);
+  backdrop-filter: blur(10px);
+  padding: 8px 18px;
+  border-radius: 40px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hud-logo-gear {
+  width: 28px;
+  height: 28px;
+  fill: var(--brass-base);
+  animation: rotateGear 12s linear infinite;
+  filter: drop-shadow(0 0 5px var(--brass-base));
+}
+
+.hud-brand-text h1 {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--brass-light);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hud-brand-text p {
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  color: var(--cyber-cyan);
+  letter-spacing: 1px;
+}
+
+.hud-controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hud-btn {
+  background: linear-gradient(145deg, #2b313d, #14171d);
+  border: 1px solid var(--brass-base);
+  color: var(--brass-light);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.15);
+  transition: all 0.25s var(--transition-smooth);
+}
+
+.hud-btn:hover {
+  border-color: var(--cyber-cyan);
+  color: #fff;
+  box-shadow: 0 0 15px var(--cyber-cyan-glow);
+  transform: translateY(-2px);
+}
+
+.hud-btn.active {
+  background: linear-gradient(145deg, var(--brass-base), #58410e);
+  color: #fff;
+  border-color: var(--brass-light);
+  box-shadow: 0 0 15px rgba(197, 155, 39, 0.6);
+}
+
+/* Grupo de Áudio & Controles de Volume Independentes Steampunk */
+.hud-audio-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-channel-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(18, 21, 28, 0.75);
+  padding: 3px 10px 3px 3px;
+  border-radius: 35px;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+  transition: all 0.25s var(--transition-smooth);
+}
+
+.hud-channel-group:hover,
+.hud-channel-group:focus-within {
+  border-color: var(--cyber-cyan);
+  box-shadow: 0 0 12px var(--cyber-cyan-glow);
+}
+
+.hud-channel-group .hud-btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border-radius: 25px;
+}
+
+.hud-volume-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  transition: all 0.25s var(--transition-smooth);
+}
+
+.hud-volume-control.muted {
+  opacity: 0.45;
+}
+
+.volume-val {
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brass-light);
+  min-width: 28px;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+/* Range Slider Steampunk */
+.steampunk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 55px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--brass-base) 0%, var(--brass-base) var(--track-fill, 35%), rgba(255, 255, 255, 0.15) var(--track-fill, 35%), rgba(255, 255, 255, 0.15) 100%);
+  outline: none;
+  border: 1px solid rgba(197, 155, 39, 0.4);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.steampunk-slider:hover {
+  border-color: var(--cyber-cyan);
+}
+
+.steampunk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe6a0 0%, var(--brass-base) 60%, #58410e 100%);
+  border: 1.5px solid #ffe6a0;
+  box-shadow: 0 0 8px rgba(197, 155, 39, 0.8), inset 0 1px 1px #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.steampunk-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px var(--cyber-cyan);
+  border-color: #fff;
+}
+
+.steampunk-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe6a0 0%, var(--brass-base) 60%, #58410e 100%);
+  border: 1.5px solid #ffe6a0;
+  box-shadow: 0 0 8px rgba(197, 155, 39, 0.8);
+  cursor: pointer;
+}
+
+/* HUD Inferior - Botoeira dos Manômetros */
+.bottom-dock {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(18, 20, 25, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 8px 24px;
+  border-radius: 50px;
+  border: 2px solid var(--brass-base);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(255, 230, 160, 0.2);
+}
+
+/* Indicador de Pressão / Status no HUD */
+.pressure-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(197, 155, 39, 0.3);
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--brass-light);
+}
+
+.pressure-indicator-bulb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+  animation: pulseNeon 2s ease-in-out infinite;
+}
+
+/* Responsividade Básica */
+@media (max-width: 900px) {
+  .top-hud {
+    top: 10px;
+    left: 15px;
+    right: 15px;
+  }
+  .hud-brand-text p {
+    display: none;
+  }
+  .bottom-dock {
+    bottom: 12px;
+    padding: 6px 14px;
+    gap: 8px;
+    max-width: 95vw;
+    overflow-x: auto;
+  }
+  .pressure-telemetry {
+    display: none;
+  }
+  .steampunk-slider {
+    width: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hud-btn .btn-text {
+    display: none;
+  }
+  .hud-volume-control {
+    padding: 6px 10px;
+  }
+  .hud-volume-control .volume-val {
+    display: none;
+  }
+  .steampunk-slider {
+    width: 50px;
+  }
+}
