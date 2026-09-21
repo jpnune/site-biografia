@@ -8,10 +8,8 @@ class Scene3DController {
     this.viewport = document.getElementById('scene-viewport');
     this.wrapper = document.getElementById('scene-canvas-wrapper');
     
-    // Estados do Mouse / Parallax
-    this.mouse = { x: 0.5, y: 0.5, prevX: 0.5, prevY: 0.5, speed: 0 };
-    this.targetTilt = { x: 0, y: 0 };
-    this.currentTilt = { x: 0, y: 0 };
+    // Estados do Mouse para Telemetria de Vapor
+    this.mouse = { prevX: 0.5, prevY: 0.5 };
 
     // Estados da Câmera
     this.currentCamera = { x: 50, y: 50, zoom: 1 };
@@ -79,7 +77,7 @@ class Scene3DController {
     // Redimensionamento de janela dinâmico (mantém botões 100% travados na imagem)
     window.addEventListener('resize', () => this.fitStage());
 
-    // Rastreamento do mouse para Parallax 3D
+    // Rastreamento da velocidade do mouse para pressurização reativa dos manômetros
     window.addEventListener('mousemove', (e) => {
       const normX = e.clientX / window.innerWidth;
       const normY = e.clientY / window.innerHeight;
@@ -88,15 +86,8 @@ class Scene3DController {
       const dy = normY - this.mouse.prevY;
       const speed = Math.sqrt(dx * dx + dy * dy) * 100;
 
-      this.mouse.x = normX;
-      this.mouse.y = normY;
-      this.mouse.speed = speed;
       this.mouse.prevX = normX;
       this.mouse.prevY = normY;
-
-      // O fundo permanece estável e estático sem inclinação com o cursor
-      this.targetTilt.x = 0;
-      this.targetTilt.y = 0;
 
       // Pressão reativa do vapor continua funcionando ao mover o mouse
       this.targetPressure = Math.min(100, 35 + speed * 15);
@@ -134,9 +125,6 @@ class Scene3DController {
   }
 
   renderLoop() {
-    // Interpolação suave do Tilt 3D (lerp)
-    this.currentTilt.x += (this.targetTilt.x - this.currentTilt.x) * 0.08;
-    this.currentTilt.y += (this.targetTilt.y - this.currentTilt.y) * 0.08;
 
     // Interpolação suave da Câmera (lerp cinematográfico)
     this.currentCamera.x += (this.targetCamera.x - this.currentCamera.x) * 0.07;

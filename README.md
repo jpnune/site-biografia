@@ -22,19 +22,19 @@ Uma landing page conceitual de alta fidelidade visual com estética **Steampunk 
 
 ### 🌟 Destaques e Funcionalidades
 
-* 🌌 **Cenário 3D com Parallax (Three.js & WebGL):** Navegação fluida com profundidade de campo, névoa volumétrica e iluminação que reage dinamicamente ao movimento do cursor e orientações de tela.
-* 💨 **Sistema de Partículas Customizado:** Emissão de fagulhas, vapor e poeira atmosférica calculadas em tempo real.
+* 🌌 **Cenário Cinemático Interativo:** Navegação fluida com controle de câmera por estações temáticas, transições suaves com interpolação linear (lerp) e iluminação cênica.
+* 💨 **Sistema de Partículas Customizado:** Emissão de fagulhas, vapor de chaminés e pulsos cibernéticos calculados em tempo real em Canvas 2D.
 * 🎛️ **Dual-Channel Audio Engine (Web Audio API):**
   * **Trilha Sonora Épica:** Música temática de alta imersão com controle independente de ganho.
   * **Sintetizador Procedural de Efeitos Mecânicos (SFX):** Engrenagens, válvulas de pressão, cliques metálicos e pistões a vapor sintetizados matematicamente via osciladores de áudio no navegador.
-* 🧭 **HUD Tático & Hotspots Interativos:** Painéis mecânicos com medidor de pressão (PSI) em tempo real, retículo de mira e gavetas modais detalhando trajetória, formação e projetos.
-* 📱 **Design Responsivo & Acessível:** Experiência consistente em telas desktop ultrawide, notebooks e dispositivos móveis.
+* 🧭 **HUD Tático & Hotspots Interativos:** Painéis mecânicos com medidor de pressão (PSI) em tempo real reativo ao mouse, retículo tático e gavetas modais detalhando trajetória, formação e projetos.
+* 📱 **Design Responsivo & Acessível:** Encaixe matemático proporcional à arte original em qualquer proporção de tela (desktop, tablet e mobile).
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **Computação Gráfica:** [Three.js](https://threejs.org/) (WebGL)
+* **Computação Visual:** Canvas 2D dinâmico & CSS3 Hardware-Accelerated Transforms
 * **Engenharia Sonora:** Web Audio API nativa
 * **Linguagem & Lógica:** JavaScript moderno (ES Modules)
 * **Estilização & Efeitos:** CSS3 Vanilla com Glassmorphism, Variáveis HSL, Keyframes e aceleração gráfica
