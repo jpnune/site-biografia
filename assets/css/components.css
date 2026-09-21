@@ -86,6 +86,75 @@
   transform: translateX(-50%) rotate(80deg);
 }
 
+/* Posicionamento dos Botões Mecânicos Táteis na Arte */
+.art-btn-bottom-bio {
+  left: 17.6%;
+  top: 82.8%;
+  width: 15.8%;
+  height: 9.8%;
+}
+
+.art-btn-bottom-portfolio {
+  left: 34.3%;
+  top: 82.8%;
+  width: 15.3%;
+  height: 9.8%;
+}
+
+.art-btn-bottom-agents {
+  left: 50.5%;
+  top: 82.8%;
+  width: 14.9%;
+  height: 9.8%;
+}
+
+.art-btn-bottom-contact {
+  left: 66.3%;
+  top: 82.8%;
+  width: 15.6%;
+  height: 9.8%;
+}
+
+.art-dial-bottom {
+  left: 4.5%;
+  width: 28%;
+  height: 80%;
+}
+
+.art-btn-top-bio {
+  left: 13.8%;
+  top: 16.3%;
+  width: 20%;
+  height: 8.5%;
+}
+
+.art-btn-top-contact {
+  left: 13.8%;
+  top: 27.3%;
+  width: 20%;
+  height: 8.5%;
+}
+
+.art-btn-top-portfolio {
+  left: 65.8%;
+  top: 16.8%;
+  width: 20%;
+  height: 8.5%;
+}
+
+.art-btn-top-agents {
+  left: 65.8%;
+  top: 27.8%;
+  width: 20%;
+  height: 8.5%;
+}
+
+.art-dial-top {
+  left: 4%;
+  width: 25%;
+  height: 80%;
+}
+
 /* --- BOTÕES COM MANÔMETRO INTEGRADO (ESTILO IMAGEM) --- */
 .steampunk-btn {
   position: relative;
@@ -343,6 +412,14 @@
   visibility: visible;
 }
 
+.dossier-section {
+  display: none;
+}
+
+#section-bio {
+  display: block;
+}
+
 .dossier-frame {
   position: relative;
   width: 100%;
@@ -467,6 +544,30 @@
   border-radius: 3px;
 }
 
+#bio-paragraph {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.dossier-subtitle {
+  font-family: var(--font-title);
+  color: var(--brass-light);
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.dossier-intro {
+  margin-bottom: 18px;
+  color: #c4bcae;
+  line-height: 1.6;
+}
+
+.skills-tech-badges {
+  margin-bottom: 24px;
+}
+
 /* --- GRID DE CARDS PARA PORTFÓLIO & AGENTES --- */
 .cards-grid {
   display: grid;
@@ -513,6 +614,18 @@
   font-weight: 600;
   text-transform: uppercase;
   margin-bottom: 6px;
+}
+
+.card-tag-amber {
+  color: #ffaa00;
+}
+
+.card-tag-cyan {
+  color: #00f0ff;
+}
+
+.card-tag-green {
+  color: #70e000;
 }
 
 .card-title {
@@ -597,6 +710,12 @@
   outline: none;
   border-color: var(--cyber-cyan);
   box-shadow: 0 0 10px var(--cyber-cyan-glow);
+}
+
+.telegraph-submit-btn {
+  justify-content: center;
+  width: 100%;
+  padding: 12px;
 }
 
 .social-links-row {
