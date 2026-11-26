@@ -367,23 +367,11 @@ function initApp() {
     });
   }
 
-  // 9. Atalhos de Teclado Rápidos (1 a 4 e Esc)
+  // 9. Atalhos de Teclado (Esc para fechar modais / visão geral)
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeDossierModal();
       sceneController.goToStation("overview");
-    } else if (e.key === "1") {
-      sceneController.goToStation("inventor");
-      openDossierModal("bio");
-    } else if (e.key === "2") {
-      sceneController.goToStation("portfolio");
-      openDossierModal("portfolio");
-    } else if (e.key === "3") {
-      sceneController.goToStation("agents");
-      openDossierModal("agents");
-    } else if (e.key === "4") {
-      sceneController.goToStation("contact");
-      openDossierModal("contact");
     }
   });
 

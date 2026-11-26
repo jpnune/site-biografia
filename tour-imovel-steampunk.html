@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vistoria Virtual 3D • Quarto 3m x 4m | Corretor João Paulo Nunes</title>
+    <meta
+      name="description"
+      content="Tour Virtual 3D em primeira pessoa reproduzindo fielmente o quarto de 3m x 4m a partir de fotos reais. Apresentado pelo Corretor de Imóveis João Paulo Nunes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Segoe+UI:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tour.css" />
+  </head>
+  <body>
+    <!-- Canvas 3D Principal (Three.js) -->
+    <div id="canvas-container"></div>
+
+    <!-- Retículo Central / Mira -->
+    <div id="crosshair"></div>
+
+    <!-- Interface HUD -->
+    <div class="hud-layer">
+      <!-- Barra Superior -->
+      <header class="tour-top-bar hud-interactive">
+        <a href="index.html" class="steampunk-btn-icon" title="Voltar à Página Principal">
+          <span>←</span>
+          <span>VOLTAR AO HUB</span>
+        </a>
+
+        <div class="brand-badge">
+          <div class="brand-title">
+            <span>🏠</span>
+            <span>VISTORIA 3D • QUARTO REAL (3m x 4m)</span>
+          </div>
+          <div class="brand-sub">
+            REPRODUÇÃO FIEL • APRESENTADO POR JOÃO PAULO NUNES (CRECI)
+          </div>
+        </div>
+
+        <nav class="room-nav-group" aria-label="Pontos de Foco">
+          <button id="btn-view-window" class="room-btn active" title="Atalho: Tecla 1">
+            <span>🪟</span>
+            <span>VER JANELA</span>
+          </button>
+          <button id="btn-view-door" class="room-btn" title="Atalho: Tecla 2">
+            <span>🚪</span>
+            <span>VER PORTA</span>
+          </button>
+          <button id="btn-view-center" class="room-btn" title="Atalho: Tecla 3">
+            <span>📐</span>
+            <span>CENTRO DO CÔMODO</span>
+          </button>
+        </nav>
+
+        <div class="top-actions">
+          <button id="btn-light-toggle" class="steampunk-btn-icon" title="Atalho: Tecla L">
+            <span>💡</span>
+            <span>LUZ: LIGADA</span>
+          </button>
+          <button id="btn-specs" class="steampunk-btn-icon" title="Ver ficha técnica do quarto">
+            <span>📋</span>
+            <span>FICHA TÉCNICA</span>
+          </button>
+          <button id="btn-mute-tour" class="steampunk-btn-icon" title="Ativar ou desativar áudio">
+            <span>🔊</span>
+            <span>ÁUDIO</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel Inferior de Diálogo com o Corretor de Imóveis -->
+      <footer class="hud-interactive">
+        <div class="broker-dialog-panel">
+          <div class="broker-avatar">
+            <span>🏢</span>
+            <div class="broker-status-dot" title="Corretor de Plantão"></div>
+          </div>
+          <div class="broker-content">
+            <div class="broker-header-line">
+              <span class="broker-name">JOÃO PAULO NUNES</span>
+              <span class="broker-tag">CORRETOR DE IMÓVEIS & DEV FRONT-END</span>
+            </div>
+            <p id="broker-speech" class="broker-speech">
+              Carregando dados da vistoria do imóvel...
+            </p>
+            <div class="controls-hint">
+              <span>🚶 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou <kbd>Setas</kbd> para caminhar pelo quarto</span>
+              <span>🖱️ Arraste o mouse para olhar 360°</span>
+              <span>🔍 Clique nos orbes ciano para inspecionar</span>
+              <span>💡 <kbd>L</kbd> acende/apaga a luz</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal com Ficha Técnica Imobiliária -->
+    <div id="specs-modal-overlay" class="specs-modal-overlay">
+      <div class="specs-modal">
+        <button id="specs-close-btn" class="specs-close-btn" aria-label="Fechar">&times;</button>
+        <div class="brand-title" style="margin-bottom: 6px;">
+          <span>📋</span>
+          <span>LAUDO DE VISTORIA DO IMÓVEL • QUARTO</span>
+        </div>
+        <p style="color: #b8b0a0; font-size: 0.85rem;">
+          Vistoria descritiva com dimensões reais e conferência de acabamentos.
+        </p>
+
+        <div class="specs-grid">
+          <div class="specs-item">
+            <div class="specs-label">Área Útil do Quarto</div>
+            <div class="specs-value">12,00 m² (3m x 4m)</div>
+          </div>
+          <div class="specs-item">
+            <div class="specs-label">Pé-Direito</div>
+            <div class="specs-value">3,00 metros</div>
+          </div>
+          <div class="specs-item">
+            <div class="specs-label">Piso</div>
+            <div class="specs-value">Cerâmica esmaltada 45x45</div>
+          </div>
+          <div class="specs-item">
+            <div class="specs-label">Rodapé</div>
+            <div class="specs-value">Cerâmico em todo perímetro</div>
+          </div>
+          <div class="specs-item">
+            <div class="specs-label">Esquadria</div>
+            <div class="specs-value">Alumínio escuro com veneziana</div>
+          </div>
+          <div class="specs-item">
+            <div class="specs-label">Instalações Elétricas</div>
+            <div class="specs-value">Interruptores Legrand & Tomadas</div>
+          </div>
+        </div>
+
+        <div style="background: rgba(197, 155, 39, 0.15); border: 1px solid var(--brass-gold); border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 0.82rem; color: var(--brass-light);">
+          <strong>Assessoria do Corretor João Paulo Nunes:</strong> Imóvel desocupado, bem ventilado com luminosidade natural abundante e pintura preservada.
+        </div>
+      </div>
+    </div>
+
+    <!-- Script do Tour 3D (Vite ES Module) -->
+    <script type="module" src="/assets/js/tour-3d.js"></script>
+  </body>
+</html>

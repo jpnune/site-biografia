@@ -649,6 +649,57 @@
   margin-bottom: 14px;
 }
 
+/* Botões de Ação nos Cards (Repositório & Demo Live) */
+.card-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card-btn-github {
+  background: rgba(18, 22, 30, 0.95);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  color: #f3f4f6;
+}
+
+.card-btn-github:hover {
+  background: #000;
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.card-btn-demo {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 180, 216, 0.38));
+  border: 1px solid var(--cyber-cyan);
+  color: #00f0ff;
+}
+
+.card-btn-demo:hover {
+  background: var(--cyber-cyan);
+  color: #060b13;
+  box-shadow: 0 0 16px var(--cyber-cyan-glow);
+  transform: translateY(-2px);
+}
+
 .tech-badge {
   background: rgba(35, 42, 54, 0.8);
   border: 1px solid rgba(197, 155, 39, 0.25);

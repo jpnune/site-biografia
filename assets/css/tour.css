@@ -1,0 +1,430 @@
+/* ==========================================================================
+   TOUR VIRTUAL 3D STEAMPUNK - IMÓVEL DE ALTO PADRÃO
+   Apresentação Imobiliária Interativa por João Paulo Nunes
+   ========================================================================== */
+
+:root {
+  --brass-gold: #c59b27;
+  --brass-light: #ffe196;
+  --brass-dark: #3a2807;
+  --copper-base: #b86230;
+  --cyber-cyan: #00f0ff;
+  --cyber-cyan-glow: rgba(0, 240, 255, 0.4);
+  --dark-wood: #18120b;
+  --panel-bg: rgba(18, 14, 10, 0.88);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-tech: 'Cinzel Decorative', 'Trajan Pro', serif;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060402;
+  color: #eedcc0;
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Mira / Retículo Central */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+#crosshair::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  background: var(--cyber-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--cyber-cyan);
+}
+
+/* Camada HUD */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.hud-interactive {
+  pointer-events: auto;
+}
+
+/* Topo do HUD */
+.tour-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  background: var(--panel-bg);
+  border: 1px solid var(--brass-gold);
+  border-radius: 10px;
+  padding: 10px 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.brand-title {
+  font-family: var(--font-tech);
+  font-size: 1.1rem;
+  color: var(--brass-light);
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-sub {
+  font-size: 0.76rem;
+  color: var(--cyber-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* Botões de Navegação entre Cômodos */
+.room-nav-group {
+  display: flex;
+  gap: 8px;
+  background: var(--panel-bg);
+  border: 1px solid rgba(197, 155, 39, 0.5);
+  border-radius: 12px;
+  padding: 6px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+.room-btn {
+  background: rgba(30, 22, 14, 0.8);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: var(--brass-light);
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.room-btn:hover {
+  background: rgba(197, 155, 39, 0.2);
+  border-color: var(--cyber-cyan);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px var(--cyber-cyan-glow);
+}
+
+.room-btn.active {
+  background: linear-gradient(135deg, rgba(197, 155, 39, 0.4), rgba(184, 98, 48, 0.4));
+  border-color: var(--brass-gold);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(197, 155, 39, 0.5);
+}
+
+/* Ações do Topo Direito */
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.steampunk-btn-icon {
+  background: var(--panel-bg);
+  border: 1px solid var(--brass-gold);
+  border-radius: 10px;
+  color: var(--brass-light);
+  padding: 9px 14px;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+}
+
+.steampunk-btn-icon:hover {
+  border-color: var(--cyber-cyan);
+  color: #fff;
+  box-shadow: 0 0 15px var(--cyber-cyan-glow);
+  transform: translateY(-2px);
+}
+
+/* Caixa de Diálogo do Corretor de Imóveis */
+.broker-dialog-panel {
+  background: linear-gradient(180deg, rgba(24, 18, 12, 0.95) 0%, rgba(12, 9, 6, 0.98) 100%);
+  border: 2px solid var(--brass-gold);
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 1px 2px rgba(255, 230, 160, 0.3);
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  animation: slideUpDialog 0.4s ease-out;
+}
+
+@keyframes slideUpDialog {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.broker-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--brass-gold);
+  background: radial-gradient(circle, #3d2a0c, #161005);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(197, 155, 39, 0.5);
+  position: relative;
+}
+
+.broker-status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: #10b981;
+  border: 2px solid #000;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.broker-content {
+  flex: 1;
+}
+
+.broker-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.broker-name {
+  font-family: var(--font-tech);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brass-light);
+  letter-spacing: 1px;
+}
+
+.broker-tag {
+  font-size: 0.68rem;
+  color: var(--cyber-cyan);
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 4px;
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+.broker-speech {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #eedcc0;
+  font-family: var(--font-body);
+  min-height: 44px;
+}
+
+.controls-hint {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: rgba(197, 155, 39, 0.85);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.controls-hint span kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: #fff;
+  font-family: monospace;
+}
+
+/* Modal de Ficha Técnica */
+.specs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.specs-modal-overlay.active {
+  display: flex;
+}
+
+.specs-modal {
+  background: linear-gradient(180deg, #1f170e, #0e0a05);
+  border: 2px solid var(--brass-gold);
+  border-radius: 16px;
+  max-width: 650px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+  animation: modalScale 0.3s ease-out;
+}
+
+@keyframes modalScale {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.specs-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: var(--brass-light);
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.specs-item {
+  background: rgba(30, 22, 14, 0.6);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.specs-label {
+  font-size: 0.72rem;
+  color: var(--cyber-cyan);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.specs-value {
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  .room-nav-group {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  
+  .room-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .broker-dialog-panel {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .broker-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+  }
+
+  .broker-speech {
+    font-size: 0.82rem;
+  }
+
+  .controls-hint {
+    font-size: 0.65rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
