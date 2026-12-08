@@ -78,7 +78,7 @@ Uma landing page conceitual de alta fidelidade visual com estética **Steampunk 
 ## 🔗 Links Rápidos
 
 * **Site em Produção:** [https://site-biografia.vercel.app/](https://site-biografia.vercel.app/)
-* **Repositório GitHub:** [https://github.com/jpnune/site-biografia](https://github.com/jpnune/site-biografia)
+
 
 ---
 
