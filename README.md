@@ -2,8 +2,6 @@
 
 > **Experiência imersiva em Three.js, WebGL e Web Audio API destacando trajetória, projetos e agentes autônomos de Inteligência Artificial.**
 
-![Deploy no Vercel](https://img.shields.io/badge/🌐_Acessar_Site_em_Produção-site-00df8?style=for-the-badge&logo=vercel&logoColor=white)
-
 [![Licença](https://img.shields.io/badge/Status-Online-success?style=for-the-badge)]()
 
 ---
