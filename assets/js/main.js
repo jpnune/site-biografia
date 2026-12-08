@@ -186,14 +186,6 @@ function initApp() {
     });
   }
 
-  const resetViewBtn = document.getElementById("btn-reset-view");
-  if (resetViewBtn) {
-    resetViewBtn.addEventListener("click", () => {
-      sceneController.goToStation("overview");
-      closeDossierModal();
-    });
-  }
-
   // 8. Modais de Dossiê Steampunk & Efeito Teletipo da Biografia
   const modalOverlay = document.getElementById("dossier-modal-overlay");
   const modalContentSections = document.querySelectorAll(".dossier-section");
